@@ -41,5 +41,13 @@ services:
       retries: 20
       start_period: 10s
 
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
 volumes:
   mysql_data:
