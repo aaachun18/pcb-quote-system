@@ -129,7 +129,7 @@ cd backend; .venv\Scripts\python.exe -m pytest tests\test_pricing.py -v
 
 **檔案**
 
-- `backend/Dockerfile`：`python:3.11-slim`，安裝 requirements，啟動指令 `alembic upgrade head && (可選 seed) && uvicorn app.main:app --host 0.0.0.0 --port 8000`
+- `backend/Dockerfile`：`python:3.13-slim`，安裝 requirements，啟動指令 `alembic upgrade head && (可選 seed) && uvicorn app.main:app --host 0.0.0.0 --port 8000`
 - `backend/app/seed.py`（可選）：資料表是空的時候，塞入幾筆不同狀態的範例報價單（透過 `quote_service` 建立，確保計算正確）
 - `docker-compose.yml`
   - `mysql`：`mysql:8.0`，`--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci`，port `3307:3306`，`healthcheck: mysqladmin ping`，volume 存資料
