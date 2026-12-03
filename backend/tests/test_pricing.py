@@ -68,6 +68,35 @@ def test_acceptance_cases(case_no, product_type, quantity, is_rush, region, expe
 
 
 # ---------------------------------------------------------------------------
+# RTM 補充案例（非 §9 驗收案例，見 docs/測試案例設計規格書.md）
+# ---------------------------------------------------------------------------
+
+RTM_CASES = [
+    # (TC ID, 產品, 數量, 急件, 地區, 預期總金額, 預期交期)
+    ("TC-11", HEM, 100, False, TW, 50_000, 6),
+    ("TC-12", DS, 100, False, TW, 20_000, 6),
+    ("TC-13", RF, 100, False, TW, 85_000, 6),
+    ("TC-20", HEM, 600, False, TW, 276_000, 7),
+    ("TC-24", HEM, 100, True, TW, 60_000, 4),
+    ("TC-27", DS, 1, False, TW, 200, 6),
+    ("TC-30", DS, 100, False, AIR, 20_000, 9),
+    ("TC-31", HEM, 1200, True, AIR, 612_000, 9),
+]
+
+
+@pytest.mark.parametrize(
+    "tc_id, product_type, quantity, is_rush, region, expected_total, expected_days",
+    RTM_CASES,
+    ids=[c[0] for c in RTM_CASES],
+)
+def test_rtm_cases(tc_id, product_type, quantity, is_rush, region, expected_total, expected_days):
+    result = calculate_quote(make_input(product_type, quantity, is_rush, region))
+
+    assert result.total_amount == Decimal(expected_total)
+    assert result.lead_time_days == expected_days
+
+
+# ---------------------------------------------------------------------------
 # 驗收案例 11：軟硬結合板 + 急件 → 拒絕
 # ---------------------------------------------------------------------------
 

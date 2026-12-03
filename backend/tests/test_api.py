@@ -119,10 +119,18 @@ def test_invalid_options_return_422(client, overrides):
     assert client.post("/api/quotes/preview", json=quote_payload(**overrides)).status_code == 422
 
 
-def test_missing_field_returns_422(client):
+@pytest.mark.parametrize("path", ["/api/quotes/preview", "/api/quotes"])
+@pytest.mark.parametrize("field", ["customer_tier", "product_type", "quantity", "is_rush", "delivery_region"])
+def test_missing_field_returns_422(client, path, field):
     payload = quote_payload()
-    del payload["delivery_region"]
-    assert client.post("/api/quotes", json=payload).status_code == 422
+    del payload[field]
+    assert client.post(path, json=payload).status_code == 422
+
+
+def test_invalid_input_not_saved(client):
+    client.post("/api/quotes", json=quote_payload(quantity=0))
+    client.post("/api/quotes", json=quote_payload(product_type="UNKNOWN"))
+    assert client.get("/api/quotes").json()["total"] == 0
 
 
 # ---------------------------------------------------------------------------
