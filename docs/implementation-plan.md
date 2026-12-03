@@ -32,8 +32,8 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests
 
 - [x] 建立 `backend/.venv`（Python 3.13.9）
 - [x] 根目錄 `.gitignore`（`.venv/`、`__pycache__/`、`.env`、`node_modules/`、`dist/`）
-- [ ] `git init`，第一個 commit：`AGENT.md`、`.gitignore`、`docs/`
-- [ ] 建立 `docs/assumptions.md` 初版，列出 AGENT.md 已訂的假設：
+- [x] `git init`，第一個 commit：`AGENT.md`、`.gitignore`、`docs/`
+- [x] 建立 `docs/assumptions.md` 初版，列出 AGENT.md 已訂的假設：
   1. 剛好 1000 片歸入 85 折（PDF 寫「> 1,000」與「500 ~ 999」，1000 片沒有定義）
   2. 總金額用 `ROUND_HALF_UP` 四捨五入到整數元，中間值保留兩位小數
   3. 交期「每 500 片 1 天」採無條件進位（依「501 片 = 7 天」範例），所以 1 片也是 6 天
@@ -42,7 +42,7 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests
   6. 海外空運不加價，只多 3 天交期
   7. `quote_no` 用全域自增 id，不會每天從 0001 重新編號
   8. 計算結果建立時存成快照，之後改單價表不影響舊報價單
-- [ ] 建立 `docs/ai-collaboration.md` 空白骨架，開發過程中隨時追加
+- [x] 建立 `docs/ai-collaboration.md` 空白骨架，開發過程中隨時追加
 
 **檢查點**：`git log` 有第一個 commit；`assumptions.md` 有 8 條假設。
 
@@ -235,12 +235,12 @@ cd frontend; npm i antd react-router-dom; npm i -D openapi-typescript
 
 ## 附錄 B：完成標準（AGENT.md §14）
 
-- [ ] `docker compose up --build` 一次啟動成功
-- [ ] 第 9 節所有測試案例通過
-- [ ] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因
-- [ ] 即時試算顯示計算明細
-- [ ] 列表可依審核狀態篩選，可核准 / 退回
-- [ ] README、assumptions、ai-collaboration 文件完整
+- [x] `docker compose up --build` 一次啟動成功（以替代埠號 3308/8001/5174 驗證）
+- [x] 第 9 節所有測試案例通過（pytest 118 passed）
+- [ ] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因（後端已測；前端已實作並通過型別檢查與建置，待瀏覽器實測）
+- [ ] 即時試算顯示計算明細（同上，待瀏覽器實測）
+- [ ] 列表可依審核狀態篩選，可核准 / 退回（API 已測；待瀏覽器實測）
+- [ ] README、assumptions、ai-collaboration 文件完整（剩截圖待補）
 
 ## 附錄 C：時程建議
 
