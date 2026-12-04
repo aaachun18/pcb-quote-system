@@ -169,6 +169,11 @@ export default function QuoteListPage() {
     },
   ];
 
+  // 表格最小寬度＝各欄寬總和（目前 1220）。不可寫死更大的值：
+  // 1366 視窗下表格容器約 1252 px，若 scroll.x 大於容器會產生水平捲動，
+  // 固定在右側的「操作」欄會蓋住「審核狀態」欄（BUG-001）。
+  const tableMinWidth = columns.reduce((sum, col) => sum + (Number(col.width) || 0), 0);
+
   return (
     <Card
       title="歷史報價"
@@ -191,7 +196,7 @@ export default function QuoteListPage() {
         columns={columns}
         dataSource={data?.items ?? []}
         loading={loading}
-        scroll={{ x: 1300 }}
+        scroll={{ x: tableMinWidth }}
         pagination={{
           current: page,
           pageSize,

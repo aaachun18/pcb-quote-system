@@ -125,7 +125,6 @@ test('TC-37 步驟 4：在第 2 頁切換篩選，頁碼回到 1', async ({ page
 });
 
 test('BUG-001 1366 寬度下「審核狀態」欄不應被「操作」欄遮住', async ({ page }) => {
-  test.fail(true, 'BUG-001（輕微）尚未修正：修正後此測試會顯示「意外通過」，屆時移除 test.fail 並重測 TC-36、TC-44');
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/quotes');
   await waitTable(page);
