@@ -1,5 +1,7 @@
 # PCB 工單報價試算系統
 
+[![CI](https://github.com/aaachun18/excel-to-web/actions/workflows/ci.yml/badge.svg)](https://github.com/aaachun18/excel-to-web/actions/workflows/ci.yml)
+
 把製造業依賴的 Excel 報價試算（巢狀 IF、VLOOKUP、ROUNDUP，以及老員工口頭交代的例外規則）轉成輕量級 Web 系統：
 **計算邏輯集中在後端一處、每條規則都有測試、多人可同時使用，並保留每張報價單的計算快照。**
 
