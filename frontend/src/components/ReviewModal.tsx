@@ -42,14 +42,17 @@ export default function ReviewModal({ quote, action, submitting, onSubmit, onCan
           {quote.lead_time_days} 天。
         </Typography.Paragraph>
       )}
-      <Input.TextArea
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        placeholder={action === 'REJECTED' ? '請填寫退回原因（選填）' : '審核備註（選填）'}
-        maxLength={255}
-        showCount
-        autoSize={{ minRows: 3, maxRows: 6 }}
-      />
+      {/* showCount 的字數以絕對定位顯示在輸入框下方、不佔高度，需預留空間以免壓到底部按鈕 */}
+      <div style={{ paddingBottom: 24 }}>
+        <Input.TextArea
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder={action === 'REJECTED' ? '請填寫退回原因（選填）' : '審核備註（選填）'}
+          maxLength={255}
+          showCount
+          autoSize={{ minRows: 3, maxRows: 6 }}
+        />
+      </div>
     </Modal>
   );
 }
