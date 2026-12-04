@@ -1,5 +1,5 @@
 import { Alert, App as AntApp, Button, Card, Col, Form, InputNumber, Result, Row, Select, Switch, Typography } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError, api, type Quote, type QuoteCalculation, type QuoteInput } from '../api/client';
 import CalculationDetail from '../components/CalculationDetail';
@@ -96,6 +96,15 @@ export default function QuoteFormPage() {
     }
   };
 
+  // 送出鈕停用時瀏覽器不會隱含送出表單，onFinish 前的驗證也就不會執行（BUG-003）。
+  // 因此在輸入框按 Enter 且輸入不完整時，主動驗證全部欄位以標示缺漏；下拉選單的 Enter 留給選單本身使用。
+  const handleFormKeyDown = (e: KeyboardEvent<HTMLFormElement>) => {
+    if (e.key !== 'Enter' || (quoteInput && !rushBlocked)) return;
+    if ((e.target as HTMLElement).closest('.ant-select')) return;
+    e.preventDefault();
+    form.validateFields().catch(() => undefined);
+  };
+
   const handleReset = () => {
     setCreated(null);
     setPreview(null);
@@ -135,6 +144,7 @@ export default function QuoteFormPage() {
             layout="vertical"
             initialValues={INITIAL_VALUES}
             onFinish={handleSubmit}
+            onKeyDown={handleFormKeyDown}
             requiredMark
           >
             <Form.Item name="customer_tier" label="客戶等級" rules={[{ required: true, message: '請選擇客戶等級' }]}>
@@ -154,6 +164,8 @@ export default function QuoteFormPage() {
             <Form.Item
               name="quantity"
               label="數量（片）"
+              // InputNumber 對無法解析的輸入（如 abc）不觸發 onChange，離開欄位時也要驗證，才會提示「請輸入數量」（BUG-002）
+              validateTrigger={['onChange', 'onBlur']}
               rules={[
                 { required: true, message: '請輸入數量' },
                 {
