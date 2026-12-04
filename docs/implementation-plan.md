@@ -1,7 +1,7 @@
 # 實作計畫 — PCB 工單報價試算系統
 
 > 依據 `AGENT.md` 第 13 節開發順序拆解。每個階段完成後，先確認「檢查點」全部通過，再進入下一階段。
-> 繳交期限：**2026/12/9（三）12:00**。
+> 預計完成：**2026/12/6（日）20:00**。
 
 ---
 
@@ -34,7 +34,7 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests
 - [x] 根目錄 `.gitignore`（`.venv/`、`__pycache__/`、`.env`、`node_modules/`、`dist/`）
 - [x] `git init`，第一個 commit：`AGENT.md`、`.gitignore`、`docs/`
 - [x] 建立 `docs/assumptions.md` 初版，列出 AGENT.md 已訂的假設：
-  1. 剛好 1000 片歸入 85 折（PDF 寫「> 1,000」與「500 ~ 999」，1000 片沒有定義）
+  1. 剛好 1000 片歸入 85 折（需求規格寫「> 1,000」與「500 ~ 999」，1000 片沒有定義）
   2. 總金額用 `ROUND_HALF_UP` 四捨五入到整數元，中間值保留兩位小數
   3. 交期「每 500 片 1 天」採無條件進位（依「501 片 = 7 天」範例），所以 1 片也是 6 天
   4. 「急件最低 3 天」在目前規則下不會觸發（急件後最少 4 天），但程式仍保留
@@ -58,7 +58,7 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests
 |---|---|
 | `backend/requirements.txt` | fastapi、uvicorn[standard]、pydantic>=2、sqlalchemy>=2、pymysql、cryptography、alembic、pydantic-settings、pytest、httpx |
 | `backend/app/__init__.py`、`services/__init__.py`、`routers/__init__.py` | 空檔 |
-| `backend/app/enums.py` | `CustomerTier`、`ProductType`、`DeliveryRegion`、`QuoteStatus`（`str, Enum`）＋ 中文標籤 dict（文字照 PDF 原文） |
+| `backend/app/enums.py` | `CustomerTier`、`ProductType`、`DeliveryRegion`、`QuoteStatus`（`str, Enum`）＋ 中文標籤 dict（文字照需求規格原文） |
 | `backend/app/errors.py` | `BusinessError(code, message, status_code=400)`、`RushNotAllowedError`、`InvalidStatusTransitionError`、`QuoteNotFoundError`(404) |
 | `backend/app/services/pricing.py` | ★ 純函式，不碰 DB |
 | `backend/tests/test_pricing.py` | ★ 第 1–11 組 |
@@ -75,7 +75,7 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests
   4. `rush_surcharge = subtotal × 0.2`（非急件為 0）
   5. `total_amount = (subtotal + rush_surcharge).quantize(Decimal("1"), ROUND_HALF_UP)`
 - `calculate_lead_time(quantity, is_rush, region)`：`5 + (-(-quantity // 500))` → 急件 `max(days-2, 3)` → 海外 `+3`
-- 客戶等級擴充點：`_apply_tier_adjustment(amount, tier)` 目前原樣回傳，加註解說明「PDF 未定義，不得自行加入折扣」
+- 客戶等級擴充點：`_apply_tier_adjustment(amount, tier)` 目前原樣回傳，加註解說明「需求規格未定義，不得自行加入折扣」
 - 全程 `Decimal`，不能出現 `float`
 
 **檢查點**
@@ -117,7 +117,7 @@ cd backend; .venv\Scripts\python.exe -m pytest tests\test_pricing.py -v
 - `status` 篩選結果正確，依 `created_at` 倒序，分頁正確
 - `PENDING → APPROVED` 成功；`APPROVED → REJECTED` 回 400 `INVALID_STATUS_TRANSITION`
 - 不存在的 id → 404 `QUOTE_NOT_FOUND`
-- `GET /api/options` 中文標籤跟 PDF 原文一致
+- `GET /api/options` 中文標籤跟需求規格原文一致
 
 **檢查點**：`python -m pytest -v` 全綠；`python -m uvicorn app.main:app --reload` 能開 `http://localhost:8000/docs`。
 
@@ -200,7 +200,7 @@ cd frontend; npm i antd react-router-dom; npm i -D openapi-typescript
 
 ---
 
-## 階段 7：文件與繳交
+## 階段 7：文件與交付
 
 - `README.md`：
   1. 專案簡介 + 截圖
@@ -246,9 +246,7 @@ cd frontend; npm i antd react-router-dom; npm i -D openapi-typescript
 
 | 日期 | 階段 |
 |---|---|
-| 12/4（五） | 0、1 |
-| 12/5（六） | 2 |
-| 12/6（日） | 3、4 |
-| 12/7（一） | 5、6 |
-| 12/8（二） | 7、整體驗收 |
-| 12/9（三）上午 | 緩衝，12:00 前繳交 |
+| 12/4（五） | 0、1、2 |
+| 12/5（六） | 3、4、5、6 |
+| 12/6（日）白天 | 7、整體驗收 |
+| 12/6（日）傍晚 | 緩衝，20:00 前完成交付 |

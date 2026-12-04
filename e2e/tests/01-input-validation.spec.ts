@@ -69,7 +69,7 @@ for (const [tc, field, bad, label] of [
   });
 }
 
-test('TC-03 產品類型三種有效值皆可選取，顯示 PDF 原文', async ({ page }) => {
+test('TC-03 產品類型三種有效值皆可選取，顯示需求規格原文', async ({ page }) => {
   await test.step('步驟 1：options 標籤與 rush_allowed', async () => {
     const { json } = await api('GET', '/api/options');
     expect(json.product_types.map((o: { label: string; rush_allowed: boolean }) => [o.label, o.rush_allowed])).toEqual([

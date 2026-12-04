@@ -1,6 +1,6 @@
 # PCB 工單報價試算系統
 
-[![CI](https://github.com/aaachun18/excel-to-web/actions/workflows/ci.yml/badge.svg)](https://github.com/aaachun18/excel-to-web/actions/workflows/ci.yml)
+[![CI](https://github.com/aaachun18/pcb-quote-system/actions/workflows/ci.yml/badge.svg)](https://github.com/aaachun18/pcb-quote-system/actions/workflows/ci.yml)
 
 把製造業依賴的 Excel 報價試算（巢狀 IF、VLOOKUP、ROUNDUP，以及老員工口頭交代的例外規則）轉成輕量級 Web 系統：
 **計算邏輯集中在後端一處、每條規則都有測試、多人可同時使用，並保留每張報價單的計算快照。**
@@ -10,8 +10,8 @@
 > 唯一前置需求：[Docker Desktop](https://www.docker.com/products/docker-desktop/)。不需要建立 `.env`。
 
 ```bash
-git clone https://github.com/aaachun18/excel-to-web.git
-cd excel-to-web
+git clone https://github.com/aaachun18/pcb-quote-system.git
+cd pcb-quote-system
 docker compose up --build        # 第一次約需數分鐘建置映像
 ```
 
@@ -30,9 +30,9 @@ API 文件（Swagger）：[http://localhost:8000/docs](http://localhost:8000/doc
 
 埠號被占用、不使用 Docker 等情況，見下方[啟動細節](#啟動細節)。
 
-## 繳交項目對照
+## 需求對照
 
-| 作業要求 | 本專案對應 |
+| 需求 | 本專案對應 |
 |---|---|
 | 5 個輸入欄位（客戶等級、產品類型、數量、急件、交貨地區） | 新增報價表單；後端 Pydantic 嚴格驗證（數量須為正整數） |
 | 基礎單價表（VLOOKUP） | `backend/app/services/pricing.py` 開頭的單價常數表 |
@@ -43,9 +43,7 @@ API 文件（Swagger）：[http://localhost:8000/docs](http://localhost:8000/doc
 | 表單＋即時試算 | 欄位變動 300ms 後呼叫後端試算 API（前端不自行計算） |
 | 歷史報價列表，可依審核狀態篩選 | 全部／待審核／已核准／已退回篩選、分頁，並可核准／退回 |
 | 資料表設計與存入資料庫 | MySQL 8.0 + Alembic migration；存入完整計算結果快照 |
-| 原始碼與啟動說明（含截圖／錄影） | 本 README：[截圖](#畫面截圖)、[操作錄影](#操作錄影約-1-分鐘) |
-| AI 協作歷程與關鍵 Prompt | [docs/ai-collaboration.md](docs/ai-collaboration.md)，摘要見[下方](#ai-協作歷程摘要) |
-| 規格未定義之處自行假設 | [docs/assumptions.md](docs/assumptions.md) |
+| 規格未定義或有歧義之處 | [docs/assumptions.md](docs/assumptions.md) |
 
 ## 畫面截圖
 
@@ -143,7 +141,7 @@ npm run dev
 計算範例（一般雙面板 600 片、急件、台灣本島）：
 `200 × 0.92 = 184` → `184 × 600 = 110,400` → `+ 20% = 132,480 元`；交期 `5 + 2 − 2 = 5 天`。
 
-**規格假設清單**：PDF 未定義或有歧義之處（例如剛好 1000 片的折扣、金額進位方式、交期進位方式），決策與理由見 [docs/assumptions.md](docs/assumptions.md)。
+**規格假設清單**：需求規格未定義或有歧義之處（例如剛好 1000 片的折扣、金額進位方式、交期進位方式），決策與理由見 [docs/assumptions.md](docs/assumptions.md)。
 
 ## API
 
@@ -232,7 +230,7 @@ docs/
 
 以 Claude Code 作為開發代理，完整紀錄見 [docs/ai-collaboration.md](docs/ai-collaboration.md)。
 
-**拆解方式**：先把作業需求、Excel 規則與口頭交代的例外整理成規格文件 `AGENT.md`（含 12 組邊界驗收案例）→ 讓 AI 以 plan mode 產出分階段實作計畫，人工確認後才實作 → 計算邏輯先寫成純函式並測試全綠，再接 API 與前端。
+**拆解方式**：先把需求、Excel 規則與口頭交代的例外整理成規格文件 `AGENT.md`（含 12 組邊界驗收案例）→ 讓 AI 以 plan mode 產出分階段實作計畫，人工確認後才實作 → 計算邏輯先寫成純函式並測試全綠，再接 API 與前端。
 
 **最關鍵的 Prompt**（寫在 `AGENT.md` 中的約束）：
 

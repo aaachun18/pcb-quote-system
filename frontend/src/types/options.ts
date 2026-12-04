@@ -2,7 +2,7 @@
  * 選項的聯合型別與中文標籤。
  *
  * 型別來自後端 OpenAPI（不手動維護第二份）；中文標籤以後端 GET /api/options 為準，
- * 這裡的 FALLBACK_OPTIONS 只在後端選項 API 尚未回應或失敗時使用，文字與作業 PDF 原文一致。
+ * 這裡的 FALLBACK_OPTIONS 只在後端選項 API 尚未回應或失敗時使用，文字與需求規格原文一致。
  */
 import type { Options } from '../api/client';
 import type { components } from '../api/schema';

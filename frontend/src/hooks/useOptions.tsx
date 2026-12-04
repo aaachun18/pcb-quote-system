@@ -4,7 +4,7 @@ import { FALLBACK_OPTIONS } from '../types/options';
 
 const OptionsContext = createContext<Options>(FALLBACK_OPTIONS);
 
-/** 啟動時向後端取得選項；後端為準，失敗時沿用與 PDF 一致的預設標籤。 */
+/** 啟動時向後端取得選項；後端為準，失敗時沿用與需求規格一致的預設標籤。 */
 export function OptionsProvider({ children }: { children: ReactNode }) {
   const [options, setOptions] = useState<Options>(FALLBACK_OPTIONS);
 

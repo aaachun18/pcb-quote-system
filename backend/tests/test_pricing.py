@@ -199,7 +199,7 @@ def test_discount_rate_boundaries(quantity, expected_rate):
     [
         (1, False, TW, 6),  # 不足 500 片以 1 天計
         (500, False, TW, 6),
-        (501, False, TW, 7),  # PDF 範例
+        (501, False, TW, 7),  # 需求規格範例
         (1000, False, TW, 7),
         (1001, False, TW, 8),
         (1, True, TW, 4),  # 急件減 2 天

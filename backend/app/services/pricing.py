@@ -99,7 +99,7 @@ def get_discount_rate(quantity: int) -> Decimal:
 def apply_customer_tier_adjustment(amount: Decimal, customer_tier: CustomerTier) -> Decimal:
     """客戶等級調整的擴充點。
 
-    假設 A5：PDF 未定義客戶等級的計價規則，目前原樣回傳。
+    假設 A5：需求規格未定義客戶等級的計價規則，目前原樣回傳。
     不得在未取得業務確認前自行加入折扣。
     """
     return amount
