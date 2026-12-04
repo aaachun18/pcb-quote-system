@@ -167,12 +167,29 @@ frontend/
 docs/
   screenshots/                 README 截圖、測試證據截圖（exec/）
   assumptions.md               規格假設與決策
-  ai-collaboration.md          AI 協作歷程
+  ai-collaboration.md          AI 協作歷程（開發＋測試階段）
   implementation-plan.md       實作計畫
+  RTM需求追溯矩陣.md           需求追溯矩陣（STLC 1）
+  測試計畫書.md                測試計畫（STLC 2）
+  測試案例設計規格書.md        44 個測試案例（STLC 3）
+  測試環境設定文件.md          測試環境（STLC 4）
+  冒煙測試結果.md              冒煙測試（STLC 4）
+  測試執行紀錄.md              第 1、2 輪執行與缺陷（STLC 5）
+  測試結案報告.md              結案報告（STLC 6）
 ```
 
 ## 文件
 
 - [規格假設與決策紀錄](docs/assumptions.md)
-- [AI 協作歷程](docs/ai-collaboration.md)
+- [AI 協作歷程](docs/ai-collaboration.md)：問題拆解、關鍵 Prompt、開發與[測試階段](docs/ai-collaboration.md#4-測試階段)的協作節點
 - [實作計畫](docs/implementation-plan.md)
+
+### 測試文件（依 STLC 流程）
+
+- [需求追溯矩陣（RTM）](docs/RTM需求追溯矩陣.md)
+- [測試計畫書](docs/測試計畫書.md)
+- [測試案例設計規格書](docs/測試案例設計規格書.md)
+- [測試環境設定文件](docs/測試環境設定文件.md)
+- [冒煙測試結果](docs/冒煙測試結果.md)
+- [測試執行紀錄](docs/測試執行紀錄.md)
+- [測試結案報告](docs/測試結案報告.md)：結案摘要、缺陷分析、經驗回顧
