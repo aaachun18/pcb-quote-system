@@ -9,7 +9,8 @@
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
-    "screenshots": "playwright test -c playwright.screenshots.config.ts"
+    "screenshots": "playwright test -c playwright.screenshots.config.ts",
+    "demo": "playwright test -c playwright.demo.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

@@ -13,6 +13,12 @@
 
 > 截圖由 `cd e2e && npm run screenshots` 對測試環境自動產生，介面改版後重跑即可更新。
 
+### 操作錄影（約 1 分鐘）
+
+![操作示範：即時試算 → 急件 → 海外空運 → 軟硬結合板急件阻擋 → 送出 → 列表篩選 → 審核](docs/demo/demo.gif)
+
+高畫質版本：[docs/demo/demo.mp4](docs/demo/demo.mp4)。錄影由 `cd e2e && npm run demo` 以 Playwright 自動操作測試環境錄製（輸出 `e2e/test-results/demo-操作示範/video.webm`），再以 ffmpeg 轉成 MP4／GIF。
+
 ---
 
 ## 功能
@@ -162,12 +168,14 @@ e2e/
   tests/                       ★ 系統測試（Playwright，對應 TC-01～TC-44）
   support/                     共用操作、API、環境重置
   screenshots/                 產生 README 截圖（npm run screenshots）
+  demo/                        操作示範錄影（npm run demo）
 frontend/
   src/api/                     API client + 產生的型別（schema.d.ts）
   src/pages/                   QuoteFormPage、QuoteListPage
   src/components/              計算明細、審核對話框
 docs/
   screenshots/                 README 截圖、測試證據截圖（exec/）
+  demo/                        操作錄影（demo.mp4、demo.gif）
   assumptions.md               規格假設與決策
   ai-collaboration.md          AI 協作歷程（開發＋測試階段）
   implementation-plan.md       實作計畫
