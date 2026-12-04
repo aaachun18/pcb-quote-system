@@ -92,7 +92,7 @@ API 文件（Swagger）：[http://localhost:8000/docs](http://localhost:8000/doc
 
 ## 啟動細節
 
-### 方式一：Docker（建議）
+### 方式一：Docker
 
 - 不需要先建立 `.env`，compose 檔內有預設值；要修改密碼或埠號時，把 `.env.example` 複製成 `.env` 再改。
 - 啟動流程：MySQL 健康檢查通過 → 後端執行 migration 並塞入 6 筆範例報價單 → 後端健康 → 前端啟動。
@@ -106,7 +106,7 @@ API 文件（Swagger）：[http://localhost:8000/docs](http://localhost:8000/doc
 
 停止並清除資料：`docker compose down -v`
 
-### 方式二：手動啟動（不用 Docker）
+### 方式二：手動啟動
 
 需要 Python 3.11+、Node.js 20+。
 
