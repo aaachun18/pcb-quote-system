@@ -7,7 +7,7 @@
 
 ## 3 步驟啟動
 
-> 唯一前置需求：[Docker Desktop](https://www.docker.com/products/docker-desktop/)（已啟動）。不需要安裝 Python、Node.js 或 MySQL，也不需要建立 `.env`。
+> 唯一前置需求：[Docker Desktop](https://www.docker.com/products/docker-desktop/)。不需要建立 `.env`。
 
 ```bash
 git clone https://github.com/aaachun18/excel-to-web.git
@@ -15,8 +15,8 @@ cd excel-to-web
 docker compose up --build        # 第一次約需數分鐘建置映像
 ```
 
-看到 `frontend` 啟動後，打開 **http://localhost:5173**（資料庫已預先放入 6 筆範例報價單）。
-API 文件（Swagger）：http://localhost:8000/docs　｜　停止並清除資料：`docker compose down -v`
+看到 `frontend` 啟動後，打開 **[http://localhost:5173](http://localhost:5173)**（資料庫已預先放入 6 筆範例報價單）。
+API 文件（Swagger）：[http://localhost:8000/docs](http://localhost:8000/docs)　｜　停止並清除資料：`docker compose down -v`
 
 **建議驗收操作（約 2 分鐘）**
 
@@ -100,8 +100,8 @@ API 文件（Swagger）：http://localhost:8000/docs　｜　停止並清除資�
 
 | 服務 | 網址 |
 |---|---|
-| 前端 | http://localhost:5173 |
-| 後端 Swagger | http://localhost:8000/docs |
+| 前端 | [http://localhost:5173](http://localhost:5173) |
+| 後端 Swagger | [http://localhost:8000/docs](http://localhost:8000/docs) |
 | MySQL | `localhost:3307`（帳密見 `.env.example`） |
 
 停止並清除資料：`docker compose down -v`
@@ -240,7 +240,7 @@ docs/
 > 所有規則都可被測試。計算邏輯寫成不依賴資料庫的純函式，並有完整單元測試。
 > 實作時以本文件為準；遇到本文件未定義的情況，先記錄到 `docs/assumptions.md` 再決定做法，不要默默假設。
 
-**為什麼關鍵**：AI 很容易「順手」在前端再寫一份公式做即時試算，或自行補上看似合理的規則（例如 VIP 打折）。事先寫明禁止事項和記錄假設的流程，比事後修正有效。
+**為什麼關鍵**：AI 很容易順手在前端再寫一份公式做即時試算，或自行補上看似合理的規則（例如 VIP 打折）。事先寫明禁止事項和記錄假設的流程，比事後修正有效。
 
 ## 文件
 
