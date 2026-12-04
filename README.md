@@ -116,7 +116,7 @@ npm run dev
 
 ```bash
 cd backend
-.venv/Scripts/python -m pytest          # 全部（136 個）
+.venv/Scripts/python -m pytest          # 全部（138 個）
 .venv/Scripts/python -m pytest tests/test_pricing.py -v   # 只跑計算規則
 ```
 

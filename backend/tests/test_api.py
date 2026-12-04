@@ -244,7 +244,14 @@ def test_review_pending_quote(client, target):
 
 @pytest.mark.parametrize(
     "first, second",
-    [("APPROVED", "REJECTED"), ("REJECTED", "APPROVED"), ("APPROVED", "APPROVED"), ("APPROVED", "PENDING")],
+    [
+        ("APPROVED", "REJECTED"),
+        ("REJECTED", "APPROVED"),
+        ("APPROVED", "APPROVED"),
+        ("APPROVED", "PENDING"),
+        ("REJECTED", "REJECTED"),
+        ("REJECTED", "PENDING"),
+    ],
 )
 def test_invalid_status_transition(client, first, second):
     quote = create(client)
