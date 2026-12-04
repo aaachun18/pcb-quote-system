@@ -114,7 +114,7 @@ npm run dev
 
 ```bash
 cd backend
-.venv/Scripts/python -m pytest          # 全部（118 個）
+.venv/Scripts/python -m pytest          # 全部（136 個）
 .venv/Scripts/python -m pytest tests/test_pricing.py -v   # 只跑計算規則
 ```
 
@@ -122,6 +122,17 @@ cd backend
 - `tests/test_api.py`：案例 11（HTTP 400 與錯誤格式）、案例 12（數量 0 / 負數 / 小數 / 字串 → 422）、建立後查詢、前端傳入的計算結果被忽略、狀態篩選與分頁、非法狀態轉換、404。使用 SQLite in-memory，不需 MySQL。
 
 前端型別檢查：`cd frontend && npm run typecheck`
+
+### 系統測試（瀏覽器＋MySQL）
+
+`e2e/` 以 Playwright 依[測試案例設計規格書](docs/測試案例設計規格書.md)自動執行 UI 與 MySQL 檢查點（50 個測試），對象是隔離的測試環境。**會清空測試資料庫**（只動 `pcb-quote-test`），詳見 [`e2e/README.md`](e2e/README.md)。
+
+```bash
+docker compose -p pcb-quote-test --env-file .env.test up -d --build --wait
+cd e2e
+npm install && npx playwright install chromium   # 第一次
+npm test
+```
 
 ## 設計重點
 
@@ -143,6 +154,9 @@ backend/
   alembic/                     migration
   tests/test_pricing.py        ★ 規則單元測試
   tests/test_api.py            API 整合測試
+e2e/
+  tests/                       ★ 系統測試（Playwright，對應 TC-01～TC-44）
+  support/                     共用操作、API、環境重置
 frontend/
   src/api/                     API client + 產生的型別（schema.d.ts）
   src/pages/                   QuoteFormPage、QuoteListPage
