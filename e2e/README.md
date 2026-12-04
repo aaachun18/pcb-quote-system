@@ -36,6 +36,7 @@ npx playwright test tests/02-pricing-ui.spec.ts   # 單一檔案
 npx playwright test -g "TC-26"        # 依名稱篩選
 npm run test:headed                   # 開啟瀏覽器視窗觀看操作過程
 npm run report                        # 開啟 HTML 報告（含每個步驟、證據截圖；失敗時附 trace）
+npm run screenshots                   # 重新產生 README 系統截圖（docs/screenshots/*.png，會先重置為 PC-S）
 ```
 
 > **注意：會清空測試資料庫。** 規格書的前置條件 PC-S（6 筆範例資料）、PC-E（空資料庫）需要乾淨的資料，所以 `07`、`08`、`09` 開頭的檔案執行前會自動 `docker compose -p pcb-quote-test down -v` 再重新啟動；全部結束後還原為 PC-S。

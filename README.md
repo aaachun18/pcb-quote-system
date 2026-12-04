@@ -3,11 +3,13 @@
 把製造業依賴的 Excel 報價試算（巢狀 IF、VLOOKUP、ROUNDUP，以及老員工口頭交代的例外規則）轉成輕量級 Web 系統：
 **計算邏輯集中在後端一處、每條規則都有測試、多人可同時使用，並保留每張報價單的計算快照。**
 
-<!-- TODO 截圖：放入 docs/screenshots/ 後取消註解
-![新增報價與即時試算](docs/screenshots/quote-form.png)
-![軟硬結合板急件阻擋](docs/screenshots/rush-blocked.png)
-![歷史報價列表](docs/screenshots/quote-list.png)
--->
+| 新增報價與即時試算 | 軟硬結合板急件阻擋 |
+|---|---|
+| ![新增報價與即時試算：一般雙面板 600 片急件，132,480 元、5 天](docs/screenshots/quote-form.png) | ![軟硬結合板勾選急件時顯示原因並停用送出](docs/screenshots/rush-blocked.png) |
+| **歷史報價列表（狀態篩選、分頁）** | **審核視窗（核准／退回＋備註）** |
+| ![歷史報價列表](docs/screenshots/quote-list.png) | ![審核視窗](docs/screenshots/review-modal.png) |
+
+> 截圖由 `cd e2e && npm run screenshots` 對測試環境自動產生，介面改版後重跑即可更新。
 
 ---
 
@@ -157,11 +159,13 @@ backend/
 e2e/
   tests/                       ★ 系統測試（Playwright，對應 TC-01～TC-44）
   support/                     共用操作、API、環境重置
+  screenshots/                 產生 README 截圖（npm run screenshots）
 frontend/
   src/api/                     API client + 產生的型別（schema.d.ts）
   src/pages/                   QuoteFormPage、QuoteListPage
   src/components/              計算明細、審核對話框
 docs/
+  screenshots/                 README 截圖、測試證據截圖（exec/）
   assumptions.md               規格假設與決策
   ai-collaboration.md          AI 協作歷程
   implementation-plan.md       實作計畫

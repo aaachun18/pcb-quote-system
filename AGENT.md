@@ -348,9 +348,9 @@ if delivery_region == OVERSEAS_AIR:  days += 3
 
 ## 14. 完成標準
 
-- [ ] `docker compose up --build` 一次啟動成功
-- [ ] 第 9 節所有測試案例通過
-- [ ] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因
-- [ ] 即時試算顯示計算明細
-- [ ] 列表可依審核狀態篩選，可核准 / 退回
-- [ ] README、assumptions、ai-collaboration 文件完整
+- [x] `docker compose up --build` 一次啟動成功
+- [x] 第 9 節所有測試案例通過
+- [x] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因
+- [x] 即時試算顯示計算明細
+- [x] 列表可依審核狀態篩選，可核准 / 退回
+- [x] README、assumptions、ai-collaboration 文件完整

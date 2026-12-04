@@ -236,11 +236,11 @@ cd frontend; npm i antd react-router-dom; npm i -D openapi-typescript
 ## 附錄 B：完成標準（AGENT.md §14）
 
 - [x] `docker compose up --build` 一次啟動成功（以替代埠號 3308/8001/5174 驗證）
-- [x] 第 9 節所有測試案例通過（pytest 118 passed）
-- [ ] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因（後端已測；前端已實作並通過型別檢查與建置，待瀏覽器實測）
-- [ ] 即時試算顯示計算明細（同上，待瀏覽器實測）
-- [ ] 列表可依審核狀態篩選，可核准 / 退回（API 已測；待瀏覽器實測）
-- [ ] README、assumptions、ai-collaboration 文件完整（剩截圖待補）
+- [x] 第 9 節所有測試案例通過（pytest 136 passed）
+- [x] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因（後端 TC-25；前端 TC-26，e2e `03-rush-rule.spec.ts`）
+- [x] 即時試算顯示計算明細（TC-35，e2e `02-pricing-ui.spec.ts`、`05-live-preview.spec.ts`）
+- [x] 列表可依審核狀態篩選，可核准 / 退回（TC-36～TC-38、TC-44，e2e `07`～`09`）
+- [x] README、assumptions、ai-collaboration 文件完整（README 截圖由 `e2e` 的 `npm run screenshots` 產生）
 
 ## 附錄 C：時程建議
 
