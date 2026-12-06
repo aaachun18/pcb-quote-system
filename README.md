@@ -216,7 +216,7 @@ docs/
   screenshots/                 README 截圖、測試證據截圖（exec/）
   demo/                        操作錄影（demo.mp4、demo.gif）
   assumptions.md               規格假設與決策
-  ai-collaboration.md          AI 協作歷程（開發＋測試階段）
+  AI協作歷程.md                AI 協作歷程（開發＋測試階段）
   implementation-plan.md       實作計畫
   RTM需求追溯矩陣.md           需求追溯矩陣（STLC 1）
   測試計畫書.md                測試計畫（STLC 2）
@@ -229,7 +229,7 @@ docs/
 
 ## AI 協作歷程摘要
 
-以 Claude Code 作為開發代理，完整紀錄見 [docs/ai-collaboration.md](docs/ai-collaboration.md)。
+以 Claude Code 作為開發代理，完整紀錄見 [docs/AI協作歷程.md](docs/AI協作歷程.md)。
 
 **拆解方式**：先把需求、Excel 規則與口頭交代的例外整理成規格文件 `AGENT.md`（含 12 組邊界驗收案例）→ 讓 AI 以 plan mode 產出分階段實作計畫，人工確認後才實作 → 計算邏輯先寫成純函式並測試全綠，再接 API 與前端。
 
@@ -244,7 +244,7 @@ docs/
 ## 文件
 
 - [規格假設與決策紀錄](docs/assumptions.md)
-- [AI 協作歷程](docs/ai-collaboration.md)：問題拆解、關鍵 Prompt、開發與[測試階段](docs/ai-collaboration.md#4-測試階段)的協作節點
+- [AI 協作歷程](docs/AI協作歷程.md)：問題拆解、關鍵 Prompt、開發與[測試階段](docs/AI協作歷程.md#4-測試階段)的協作節點
 - [實作計畫](docs/implementation-plan.md)
 
 ### 測試文件（依 STLC 流程）

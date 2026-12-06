@@ -72,7 +72,7 @@ project/
 │  └─ Dockerfile
 ├─ docs/
 │  ├─ assumptions.md          # 規格假設與決策紀錄
-│  ├─ ai-collaboration.md     # AI 協作歷程
+│  ├─ AI協作歷程.md           # AI 協作歷程
 │  └─ screenshots/
 ├─ docker-compose.yml
 ├─ .env.example
@@ -319,7 +319,7 @@ if delivery_region == OVERSEAS_AIR:  days += 3
 6. 執行測試的方法
 7. 設計重點：計算邏輯單一來源、Decimal 金額計算、前後端雙重驗證、計算結果快照
 
-### docs/ai-collaboration.md
+### docs/AI協作歷程.md
 
 記錄如何拆解問題並引導 AI 設計，附上 1～2 個最關鍵的 Prompt。開發過程中若有值得記錄的 AI 協作節點（例如發現規格矛盾、修正 AI 的錯誤假設），請在此檔案追加紀錄。
 
@@ -344,7 +344,7 @@ if delivery_region == OVERSEAS_AIR:  days += 3
    - 在 `frontend/package.json` 加入 `gen:api` script 封裝上述指令；後端 schema 有變動時，重新執行並一併提交更新後的型別檔。
 5. 前端：歷史列表 + 篩選 + 審核
 6. 前端加入 Docker Compose，確認一鍵啟動
-7. README、截圖、`docs/assumptions.md`、`docs/ai-collaboration.md`
+7. README、截圖、`docs/assumptions.md`、`docs/AI協作歷程.md`
 
 ## 14. 完成標準
 
@@ -353,4 +353,4 @@ if delivery_region == OVERSEAS_AIR:  days += 3
 - [x] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因
 - [x] 即時試算顯示計算明細
 - [x] 列表可依審核狀態篩選，可核准 / 退回
-- [x] README、assumptions、ai-collaboration 文件完整
+- [x] README、assumptions、AI 協作歷程文件完整

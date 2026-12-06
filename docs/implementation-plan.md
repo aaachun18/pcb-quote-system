@@ -43,7 +43,7 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests
   6. 海外空運不加價，只多 3 天交期
   7. `quote_no` 用全域自增 id，不會每天從 0001 重新編號
   8. 計算結果建立時存成快照，之後改單價表不影響舊報價單
-- [x] 建立 `docs/ai-collaboration.md` 空白骨架，開發過程中隨時追加
+- [x] 建立 `docs/AI協作歷程.md` 空白骨架，開發過程中隨時追加
 
 **檢查點**：`git log` 有第一個 commit；`assumptions.md` 有 8 條假設（開發過程中再補上時區、狀態轉換等，目前為 A1～A13）。
 
@@ -216,7 +216,7 @@ cd frontend; npm i antd react-router-dom; npm i -D openapi-typescript
   7. 設計重點：計算邏輯只在後端一處、Decimal、前後端雙重驗證、快照
 - `docs/screenshots/`：表單試算、急件阻擋、列表篩選、審核 Modal
 - `docs/assumptions.md`：補上開發過程中新增的決策
-- `docs/ai-collaboration.md`：問題拆解過程、1～2 個關鍵 Prompt、發現的規格矛盾（例如 1000 片沒有定義、最低 3 天不會觸發）
+- `docs/AI協作歷程.md`：問題拆解過程、1～2 個關鍵 Prompt、發現的規格矛盾（例如 1000 片沒有定義、最低 3 天不會觸發）
 
 ---
 
@@ -244,7 +244,7 @@ cd frontend; npm i antd react-router-dom; npm i -D openapi-typescript
 - [x] 軟硬結合板 + 急件在前端與後端都被擋下，並顯示原因（後端 TC-25；前端 TC-26，e2e `03-rush-rule.spec.ts`）
 - [x] 即時試算顯示計算明細（TC-35，e2e `02-pricing-ui.spec.ts`、`05-live-preview.spec.ts`）
 - [x] 列表可依審核狀態篩選，可核准 / 退回（TC-36～TC-38、TC-44，e2e `07`～`09`）
-- [x] README、assumptions、ai-collaboration 文件完整（README 截圖由 `e2e` 的 `npm run screenshots` 產生）
+- [x] README、assumptions、AI 協作歷程文件完整（README 截圖由 `e2e` 的 `npm run screenshots` 產生）
 
 - [x] 持續整合：GitHub Actions（`.github/workflows/ci.yml`）每次 push 執行 pytest、前端型別檢查與建置、Playwright 系統測試
 
