@@ -32,7 +32,7 @@
 - **觀察**：基礎交期最少 6 天（1 片），急件減 2 天後最少 4 天，不可能低於 3 天。
 - **決策**：程式仍保留 `max(days - 2, 3)`，以便未來基礎天數調整時規則依然正確。
 - **計算順序**：先套急件與最低 3 天，**再**加海外空運 3 天。
-- **程式位置**：`pricing.py` → `MIN_RUSH_LEAD_DAYS`
+- **程式位置**：`pricing.py` → `MIN_RUSH_LEAD_TIME_DAYS`、`calculate_lead_time_days`
 
 ## A5. 客戶等級不影響計價
 

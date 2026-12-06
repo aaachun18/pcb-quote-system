@@ -85,7 +85,7 @@ API 文件（Swagger）：[http://localhost:8000/docs](http://localhost:8000/doc
 | 後端 | Python + FastAPI + Pydantic v2 | 以型別宣告完成輸入驗證，並自動產生 Swagger 文件 |
 | ORM / Migration | SQLAlchemy 2.x + Alembic | 資料表結構有版本控制，啟動時自動套用 |
 | 資料庫 | MySQL 8.0（utf8mb4） | 交易與唯一鍵確保報價單號不重複 |
-| 測試 | pytest | 計算核心為純函式，不需資料庫即可完整測試 |
+| 測試 | pytest、Playwright、GitHub Actions | 計算核心為純函式，不需資料庫即可完整測試；Playwright 對 MySQL 測試環境跑系統測試；CI 每次 push 自動執行 |
 | 部署 | Docker Compose | 一行指令啟動三個服務 |
 
 ## 啟動細節
@@ -147,6 +147,7 @@ npm run dev
 
 | Method | Path | 說明 |
 |---|---|---|
+| GET | `/api/health` | 健康檢查（compose healthcheck 使用） |
 | GET | `/api/options` | 選項代碼與中文標籤 |
 | POST | `/api/quotes/preview` | 只計算不存檔（即時試算） |
 | POST | `/api/quotes` | 建立報價單（後端重新計算後存入） |
